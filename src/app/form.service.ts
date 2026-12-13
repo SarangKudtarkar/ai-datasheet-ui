@@ -10,6 +10,14 @@ export interface PredictResponse { inputs: Inputs; outputs: Outputs; }
 export interface SweepResponse { variable: Variable; points: PredictResponse[]; }
 export interface Metadata { ranges: Record<Variable, [number, number]>; units: Record<string, string>; }
 
+export interface ChatResponse {
+  thread_id: string;
+  status: 'answered' | 'needs_approval';
+  answer: string;
+  trace: string[];
+  plot: (SweepResponse & { output: string; unit: string }) | null;
+}
+
 @Injectable({ providedIn: 'root' })
 export class FormService {
   constructor(private http: HttpClient) { }
@@ -24,5 +32,13 @@ export class FormService {
 
   sweep(inputs: Inputs, variable: Variable, start: number, stop: number, step: number) {
     return this.http.post<SweepResponse>(`${API}/v1/sweep`, { ...inputs, variable, start, stop, step });
+  }
+
+  chat(message: string, thread_id: string | null) {
+    return this.http.post<ChatResponse>(`${API}/v1/chat`, { message, thread_id });
+  }
+
+  approve(thread_id: string, approved: boolean) {
+    return this.http.post<ChatResponse>(`${API}/v1/chat/approve`, { thread_id, approved });
   }
 }

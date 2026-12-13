@@ -1,0 +1,20 @@
+<mat-card class="chat">
+  <mat-card-content>
+    <h2>Ask the datasheet</h2>
+    <div class="turn" *ngFor="let t of turns">
+      <b>{{ t.who }}:</b> <span class="text">{{ t.text }}</span>
+      <div class="trace" *ngFor="let line of t.trace">→ {{ line }}</div>
+      <app-plot *ngIf="t.plot" [sweep]="t.plot" [parameter]="t.plot.output" [unit]="t.plot.unit"></app-plot>
+    </div>
+    <p *ngIf="busy">Working…</p>
+    <div *ngIf="pending">
+      <button mat-raised-button color="warn" (click)="decide(true)">Run anyway</button>
+      <button mat-button (click)="decide(false)">Cancel</button>
+    </div>
+    <form (ngSubmit)="send()">
+      <input name="q" [(ngModel)]="text" maxlength="500" [disabled]="busy || pending"
+             placeholder="How does UGB change with wd at ss, 85 °C?">
+      <button mat-raised-button color="primary" type="submit" [disabled]="busy || pending">Ask</button>
+    </form>
+  </mat-card-content>
+</mat-card>

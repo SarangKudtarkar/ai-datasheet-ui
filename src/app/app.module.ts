@@ -14,13 +14,15 @@ import { AppComponent } from './app.component';
 import { FormComponent } from './form/form.component';
 import { FormService } from './form.service'; // Import FormService
 import { PlotComponent } from './plot/plot.component';
+import { ChatComponent } from './chat.component';
 
 
 @NgModule({
   declarations: [
     AppComponent,
     FormComponent,
-    PlotComponent
+    PlotComponent,
+    ChatComponent
   ],
   imports: [
     BrowserModule,

@@ -1,0 +1,8 @@
+.chat { max-width: 1100px; margin: 16px auto; }
+h2 { font-size: 18px; margin-top: 0; }
+.turn { margin-bottom: 12px; }
+.text { white-space: pre-wrap; }
+.trace { font: 12px monospace; opacity: .65; }
+form { display: flex; gap: 8px; }
+input { flex: 1; padding: 8px; }
+b { margin-right: 4px; }
