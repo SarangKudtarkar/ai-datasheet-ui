@@ -1,0 +1,14 @@
+.page { max-width: 1100px; margin: 0 auto; padding: 16px; }
+h1 { font-size: 22px; }
+.error { color: #b00020; }
+.layout { display: flex; flex-wrap: wrap; gap: 16px; }
+.panel { flex: 1 1 240px; }
+.chart { flex: 3 1 560px; min-width: 0; }
+label { display: block; margin-bottom: 14px; }
+input[type=range], .panel select { display: block; width: 100%; }
+.controls { display: flex; gap: 16px; }
+.results { display: grid; grid-template-columns: repeat(auto-fill, minmax(170px, 1fr)); gap: 10px; margin-top: 16px; }
+.results mat-card { cursor: pointer; }
+.results .selected { outline: 2px solid #1565c0; }
+.name { font-size: 12px; opacity: .7; }
+.value { font-size: 17px; }

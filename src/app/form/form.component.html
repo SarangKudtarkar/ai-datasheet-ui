@@ -1,0 +1,52 @@
+<div class="page">
+  <h1>AI datasheet: two-stage op-amp</h1>
+  <p class="error" *ngIf="error">{{ error }}</p>
+
+  <div class="layout">
+    <mat-card class="panel">
+      <mat-card-content>
+        <label>Corner
+          <select [(ngModel)]="inputs.corner" (change)="run()">
+            <option *ngFor="let c of corners" [value]="c">{{ c }}</option>
+          </select>
+        </label>
+        <label>Vdd: {{ inputs.Vdd }} V
+          <input type="range" [(ngModel)]="inputs.Vdd" (change)="run()" min="1.62" max="1.98" step="0.01">
+        </label>
+        <label>Temperature: {{ inputs.temperature }} °C
+          <input type="range" [(ngModel)]="inputs.temperature" (change)="run()" min="-40" max="125" step="1">
+        </label>
+        <label>wd: {{ inputs.wd }}
+          <input type="range" [(ngModel)]="inputs.wd" (change)="run()" min="2" max="14" step="0.5">
+        </label>
+      </mat-card-content>
+    </mat-card>
+
+    <mat-card class="chart">
+      <mat-card-content>
+        <div class="controls">
+          <label>Plot
+            <select [(ngModel)]="parameter">
+              <option *ngFor="let n of outputNames" [value]="n">{{ n }}</option>
+            </select>
+          </label>
+          <label>against
+            <select [(ngModel)]="variable" (change)="run()">
+              <option *ngFor="let v of variables" [value]="v.key">{{ v.label }}</option>
+            </select>
+          </label>
+        </div>
+        <app-plot *ngIf="sweep" [sweep]="sweep" [parameter]="parameter" [unit]="units[parameter]"></app-plot>
+      </mat-card-content>
+    </mat-card>
+  </div>
+
+  <div class="results" *ngIf="result">
+    <mat-card *ngFor="let n of outputNames" [class.selected]="n === parameter" (click)="parameter = n">
+      <mat-card-content>
+        <div class="name">{{ n }}</div>
+        <div class="value">{{ format(n, result.outputs[n]) }}</div>
+      </mat-card-content>
+    </mat-card>
+  </div>
+</div>
